@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelNest | Royal journeys, booked direct</title>
+<meta name="claude:search" content="TravelNest is a multi-page travel booking website prototype for niche trips: eco-tourism, wellness retreats, food tours and dark-sky camping from local vendors. Pages include home, trip search with filters, package detail pages with itinerary, reviews and packing list, vendor pages, checkout, my trips, saved trips and a safety page with SOS. A built-in assistant answers trip questions. Royal navy, gold and maroon design. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf7ee;--ink:#1a1630;--muted:#6b6478;--line:#e5d9bd;--card:#fffdf8;--accent:#7a1f2b;--ai:#fff;--warm:#c9a227;--soft:#f3ead3;--sos:#d92d20;--dark:#0b1b3a;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  :root[data-theme="dark"]{--bg:#0a1226;--ink:#f3ecd8;--muted:#a9a2b8;--line:#2e3558;--card:#111b36;--accent:#e0b84a;--ai:#1a1200;--soft:#18223f;--dark:#060b18}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1226;--ink:#f3ecd8;--muted:#a9a2b8;--line:#2e3558;--card:#111b36;--accent:#e0b84a;--ai:#1a1200;--soft:#18223f;--dark:#060b18}}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+  a{color:inherit}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:'Cinzel',Georgia,serif;line-height:1.2;margin:0;letter-spacing:.02em}
+  .muted{color:var(--muted)}.sm{font-size:.86rem}
+  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:2px solid var(--warm)}
+  .bar{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:14px;flex-wrap:wrap}
+  .logo{font:700 1.4rem 'Cinzel',Georgia,serif;letter-spacing:.06em;text-decoration:none;color:var(--accent)}
+  .links{display:flex;gap:4px;overflow-x:auto}.links a{text-decoration:none;color:var(--muted);font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+  .links a:hover,.links a.on{color:var(--ink);background:var(--soft)}
+  .cnt{background:var(--accent);color:var(--ai);border-radius:999px;font-size:.72rem;padding:1px 7px;margin-left:4px}
+  .btn{display:inline-block;padding:11px 20px;border:0;border-radius:10px;background:var(--accent);color:var(--ai);font-weight:600;text-decoration:none;text-align:center}
+  .btn.warm{background:var(--warm);color:#2a1700}.btn.alt{background:var(--soft);color:var(--accent)}.btn.sm{padding:8px 14px;font-size:.9rem}
+  .btn.block{display:block;width:100%}.btn.del{background:transparent;color:var(--sos);border:1px solid var(--sos)}
+  .ib{border:1px solid var(--line);background:none;border-radius:999px;width:38px;height:38px}
+  .hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:center;overflow:hidden;background:#0b1b3a}
+  #heroArt,#heroArt svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,58,.6),rgba(11,27,58,.1) 55%,rgba(11,27,58,.7))}
+  .hero .in{position:relative;z-index:2;padding:70px 20px 150px}
+  .eyebrow{color:#f0d27a;letter-spacing:.3em;font:600 .8rem 'Cinzel',Georgia,serif;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:clamp(2.3rem,6vw,4.2rem);max-width:13em;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+  .hero p{font-size:1.15rem;max-width:32em;margin:16px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .search{position:relative;margin:-90px auto 0;z-index:5;background:var(--card);border:1px solid var(--warm);border-radius:16px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;max-width:1100px}
+  label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+  input[type=text],input[type=date],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  textarea{min-height:80px}
+  section{padding:46px 0}.alt-bg{background:var(--soft)}
+  .sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .sh h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}.sh h2::after{content:"";display:block;width:80px;height:3px;background:linear-gradient(90deg,var(--warm),transparent);margin-top:10px}
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;padding:40px 0 4px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:600;text-decoration:none}
+  .cat:hover{border-color:var(--warm)}.cat span{display:block;font-size:1.8rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+  .card{position:relative;background:var(--card);border:1px solid var(--warm);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+  .art{position:relative;display:block;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+  .art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;left:10px;top:10px;background:var(--warm);color:#2a1700;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:6px;z-index:2}
+  .heart{position:absolute;right:10px;top:8px;z-index:3;border:0;background:rgba(255,255,255,.92);color:var(--sos);border-radius:50%;width:36px;height:36px;font-size:1.2rem}
+  .cb{padding:16px;display:flex;flex-direction:column;gap:5px;flex:1}.cb h3{font-size:1rem}.cb h3 a{text-decoration:none}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .price{font-size:1.25rem;font-weight:700;color:var(--accent)}.price small{font-weight:400;color:var(--muted);font-size:.8rem}
+  .tag{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--soft);color:var(--accent);font-size:.78rem;font-weight:600}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .box .ic{font-size:1.8rem}.box h3{font-size:1.05rem;margin:8px 0 4px}
+  .vcard{display:flex;gap:14px;align-items:center;text-decoration:none}
+  .ini{width:54px;height:54px;border-radius:50%;background:var(--dark);color:#f4d675;display:grid;place-items:center;font:700 1.1rem 'Cinzel',serif;flex:none;border:2px solid var(--warm)}
+  .deal{background:linear-gradient(120deg,#0b1b3a,#5b1626);border:1px solid #c9a227;color:#fff;border-radius:20px;padding:34px;display:grid;gap:10px}
+  .code{display:inline-block;border:2px dashed #fcd34d;color:#fcd34d;padding:6px 16px;border-radius:8px;font:700 1.15rem monospace;width:max-content}
+  .rewards{background:linear-gradient(135deg,#0b1b3a,#1b2a5a);color:#f3ecd8;border:2px solid #c9a227;border-radius:22px;padding:32px}
+  .pts{font:700 2.4rem 'Cinzel',Georgia,serif;color:#f4d675}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}.stats b{display:block;font:700 2rem 'Cinzel',serif;color:var(--accent)}
+  .crumbs{padding:18px 0 8px;color:var(--muted);font-size:.9rem}.crumbs a{text-decoration:none}
+  .pkgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start;padding-bottom:30px}
+  .gal{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--warm)}.gal svg,.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumbs{display:flex;gap:10px;margin:10px 0 18px;align-items:center;flex-wrap:wrap}
+  .th{width:92px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;position:relative;border:2px solid transparent;padding:0;background:none}
+  .th.on{border-color:var(--warm)}.th svg,.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .addph{position:relative;display:inline-block;margin:0;text-transform:none;letter-spacing:0;font-size:.85rem;cursor:pointer;padding:8px 12px;border:1px dashed var(--warm);border-radius:8px;color:var(--accent)}
+  .addph input{position:absolute;opacity:0;width:1px;height:1px}.addph:focus-within{outline:3px solid var(--warm)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:18px 0}
+  .tabs button{border:0;background:none;padding:10px 14px;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+  .tabs button.on{color:var(--accent);border-color:var(--warm)}
+  .book{position:sticky;top:96px;background:var(--card);border:1px solid var(--warm);border-radius:16px;padding:20px}
+  .stepper{display:flex;align-items:center;gap:14px}.stepper button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:1.2rem}
+  .day{border-left:3px solid var(--warm);padding:2px 0 14px 16px;margin-left:8px;position:relative}
+  .day::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--warm)}
+  ul.tick{list-style:none;padding:0;margin:0;display:grid;gap:6px}ul.tick li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  ul.cross li::before{content:"✕ ";color:var(--sos)}
+  .bar2{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--warm)}
+  .filt{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start}
+  .fbox{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+  .sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .t{font-weight:700;font-size:1.1rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+  .err{color:var(--sos);font-size:.88rem;margin:4px 0}.ok{color:var(--accent);font-size:.9rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld{margin-bottom:12px}
+  .sosbox{background:var(--dark);color:#fff;border-radius:20px;padding:26px;text-align:center}
+  .sos{width:130px;height:130px;border-radius:50%;border:0;background:var(--sos);color:#fff;font:700 1.6rem system-ui;box-shadow:0 0 0 12px rgba(217,45,32,.25);margin:10px 0 16px}
+  .sent{background:#fdecea;color:#7a1b13;border-radius:10px;padding:10px;font-size:.92rem}
+  footer{background:var(--dark);color:#cfd6e8;padding:42px 0 24px;margin-top:30px}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}footer h4{margin:0 0 8px;color:#f4d675;font-family:'Cinzel',serif}
+  footer a{display:block;text-decoration:none;color:#aab4d0;padding:2px 0}.fine{border-top:1px solid #243566;margin-top:22px;padding-top:14px;font-size:.84rem;color:#8e9ac0}
+  #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--dark);color:#fff;padding:10px 18px;border-radius:10px;z-index:90;display:none;border:1px solid var(--warm)}
+  #botBtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;border:2px solid var(--warm);background:var(--dark);color:#f4d675;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  #bot{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;width:350px;max-width:calc(100vw - 24px);height:480px;max-height:70vh;background:var(--card);border:1px solid var(--warm);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  #bot.on{display:flex}.bh{background:var(--dark);color:#f4d675;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif}
+  #msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:.93rem}.m.b{background:var(--soft);align-self:flex-start}.m.u{background:var(--accent);color:var(--ai);align-self:flex-end}
+  .qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}.qr button{border:1px solid var(--warm);background:none;border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--accent)}
+  #bf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#bf input{flex:1}
+  @media(max-width:860px){.pkgrid,.filt{grid-template-columns:1fr}.book,.fbox{position:static}footer .cols{grid-template-columns:1fr 1fr}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home">🧭 TravelNest</a>
+  <nav class="links" id="nav" aria-label="Main"></nav>
+  <div class="row"><button class="ib" id="theme" aria-label="Toggle dark mode">🌓</button><a class="btn sm" href="#trips">Book a trip</a></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>🧭 TravelNest</h4><p style="margin:0;max-width:26em">Offbeat trips from small local vendors, booked direct and travelled safely.</p></div>
+    <div><h4>Explore</h4><a href="#trips">All trips</a><a href="#vendors">Vendors</a><a href="#saved">Saved trips</a></div>
+    <div><h4>Account</h4><a href="#mytrips">My trips</a><a href="#safety">Safety centre</a></div>
+    <div><h4>Help</h4><a href="#home" data-a="bot">Ask the assistant</a></div>
+  </div>
+  <div class="fine">© <span id="yr">2026</span> TravelNest. Student prototype with sample data, sample vendors and sample reviews. No real bookings or payments.</div>
+</div></footer>
+<div id="toast" role="status"></div>
+<button id="botBtn" data-a="bot" aria-label="Open assistant">💬 Ask TravelNest</button>
+<div id="bot" role="dialog" aria-label="TravelNest assistant"><div class="bh"><span>TravelNest Assistant</span><button class="ib" data-a="bot" aria-label="Close" style="color:#f4d675;border-color:#c9a227">✕</button></div>
+  <div id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
+  <form id="bf"><input type="text" id="bi" placeholder="Ask about trips, budget, refunds…" aria-label="Message"><button class="btn sm" type="submit">Send</button></form></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+// Real photos: upload images next to this file, then list them per package number, e.g. {1:["images/nagarhole1.jpg","images/nagarhole2.jpg"]}
+var PHOTOS={};
+var types=["Eco-tourism","Wellness retreat","Food tour","Dark-sky tour"];
+var icons={"Eco-tourism":"🌲","Wellness retreat":"🧘","Food tour":"🍛","Dark-sky tour":"✨"};
+var vendors=[
+ {id:1,n:"SRR Tours & Travels",loc:"Mysuru, Karnataka",yr:12,r:4.7,ini:"SR",bio:"A family-run Mysuru operator known for heritage walks, food trails and jungle trips."},
+ {id:2,n:"Malnad Trails",loc:"Chikmagalur, Karnataka",yr:8,r:4.6,ini:"MT",bio:"Local trekking guides who run sunrise treks and night-sky camps across the Western Ghats."},
+ {id:3,n:"Coorg Calm Retreats",loc:"Madikeri, Karnataka",yr:6,r:4.8,ini:"CC",bio:"Quiet plantation stays with yoga, Ayurveda and silent-retreat programmes."},
+ {id:4,n:"Hampi Heritage Co.",loc:"Hosapete, Karnataka",yr:9,r:4.6,ini:"HH",bio:"Guides who bring Hampi's ruins, food and clear night skies to life."},
+ {id:5,n:"Kabini Wild Stays",loc:"Kabini, Karnataka",yr:10,r:4.9,ini:"KW",bio:"Naturalist-led jungle stays beside the Kabini backwaters."},
+ {id:6,n:"Konkan Coast Eats",loc:"Gokarna, Karnataka",yr:5,r:4.5,ini:"KC",bio:"Seafood trails and beach kitchens run by coastal families."}
+];
+var pkgs=[
+ {id:1,n:"Nagarhole eco trek",t:"Eco-tourism",loc:"Nagarhole, Karnataka",p:3200,days:2,r:4.7,rv:128,s:"off",v:1},
+ {id:2,n:"Coorg wellness retreat",t:"Wellness retreat",loc:"Coorg, Karnataka",p:5400,days:3,r:4.8,rv:94,s:"off",v:3},
+ {id:3,n:"Mysuru street food trail",t:"Food tour",loc:"Mysuru, Karnataka",p:1200,days:1,r:4.6,rv:210,s:"peak",v:1},
+ {id:4,n:"Dark-sky camping night",t:"Dark-sky tour",loc:"Chikmagalur, Karnataka",p:4100,days:2,r:4.5,rv:61,s:"off",v:2},
+ {id:5,n:"Kabini jungle stay",t:"Eco-tourism",loc:"Kabini, Karnataka",p:6000,days:2,r:4.9,rv:76,s:"peak",v:5},
+ {id:6,n:"Ayurveda detox weekend",t:"Wellness retreat",loc:"Wayanad, Kerala",p:4800,days:2,r:4.6,rv:58,s:"off",v:3},
+ {id:7,n:"Coastal seafood journey",t:"Food tour",loc:"Gokarna, Karnataka",p:2600,days:2,r:4.4,rv:87,s:"peak",v:6},
+ {id:8,n:"Hampi stargazing camp",t:"Dark-sky tour",loc:"Hampi, Karnataka",p:3500,days:2,r:4.7,rv:49,s:"off",v:4},
+ {id:9,n:"Sunrise summit trek",t:"Eco-tourism",loc:"Chikmagalur, Karnataka",p:2200,days:1,r:4.5,rv:142,s:"off",v:2},
+ {id:10,n:"Hampi heritage food walk",t:"Food tour",loc:"Hampi, Karnataka",p:1800,days:1,r:4.6,rv:73,s:"peak",v:4},
+ {id:11,n:"Yoga and silence retreat",t:"Wellness retreat",loc:"Coorg, Karnataka",p:7200,days:4,r:4.9,rv:37,s:"peak",v:3},
+ {id:12,n:"Milky Way night trek",t:"Dark-sky tour",loc:"Kemmangundi, Karnataka",p:3000,days:2,r:4.4,rv:33,s:"off",v:2}
+];
+var DESC={"Eco-tourism":"Slow down in the forest with a naturalist guide. Spot wildlife, learn local ecology and sleep close to nature, with small groups and low impact.","Wellness retreat":"Switch off and recharge. Daily yoga, mindful meals and quiet time in calm surroundings, led by trained local practitioners.","Food tour":"Eat your way through the region with a local host. Taste family recipes, visit markets and meet the cooks behind the dishes.","Dark-sky tour":"Escape city lights for a sky full of stars. Guided stargazing, a warm camp and a quiet night far from the crowds."};
+var ITS={"Eco-tourism":["Meet your naturalist guide, forest walk and birdwatching","Village visit, local lunch and a quiet riverside evening","Sunrise nature trail and breakfast in the open","Wildlife talk, packing and return journey"],
+"Wellness retreat":["Arrive, welcome drink and gentle evening yoga","Sunrise yoga, healthy meals and a treatment session","Plantation walk, meditation and a silent evening","Final session, breakfast and departure"],
+"Food tour":["Market breakfast tasting with your local host","Heritage lanes food walk and a home-cooked lunch","Cooking class and dessert trail","Farewell brunch and return"],
+"Dark-sky tour":["Arrive, set up camp and sunset tea","Guided stargazing with a telescope and campfire","Sunrise walk and breakfast","Pack up and return"]};
+var INC=["Stay and meals as listed","Verified local guide","Transport from the meeting point","Travel insurance for the trip","24/7 SOS and live location support"];
+var EXC=["Personal expenses","Alcohol and tobacco","Tips for guides and staff"];
+var PACK={"Eco-tourism":["Comfortable trekking shoes","Light cotton clothes","Insect repellent","Binoculars","Reusable water bottle","Rain jacket"],"Wellness retreat":["Yoga mat or towel","Loose comfortable clothes","Journal and pen","Sunscreen","Reusable water bottle","Warm shawl"],"Food tour":["Comfortable walking shoes","Hand sanitiser","Cash for small stalls","Empty stomach and big appetite","Wet wipes","Power bank"],"Dark-sky tour":["Warm jacket and cap","Torch with red light","Camera and tripod","Gloves","Reusable water bottle","Power bank"]};
+var POOL=[{n:"Ananya R.",c:"Bengaluru",r:5,t:"Quiet, well organised and the guide knew everything. Felt far more personal than a big package tour."},{n:"Rahul M.",c:"Mysuru",r:5,t:"Booking directly was easy and the free cancellation gave my parents confidence."},{n:"Meera S.",c:"Chennai",r:4,t:"Lovely experience. I liked that my family could follow our live location."},{n:"Karthik N.",c:"Hyderabad",r:5,t:"Great value for money and the vendor was friendly and on time."},{n:"Divya P.",c:"Mangaluru",r:4,t:"Well planned itinerary. Pack warm clothes, it gets cold at night."},{n:"Arjun V.",c:"Pune",r:5,t:"One of the best weekends we have had. We are already planning to return."}];
+var S={wish:{},bookings:[],pts:0,reviews:{},pack:{},extra:{},f:{q:"",types:[],max:8000,days:0,minr:0,off:false,sort:"pop"},tab:"Overview",tabFor:0,gi:0,bk:{date:"",count:2},b:{pay:"UPI",promo:"",applied:false,rate:0.1,msg:"",err:"",name:"",email:"",phone:"",notes:"",terms:false},done:null,contacts:[{n:"Family contact",p:"98xxxxxx01"}],log:[],chat:[]};
+var uid=0;
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function scene(k,seed){
+  var r=rnd(seed*7+3),g="g"+(++uid),o='<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',i,x,h;
+  function grad(a,b){o+='<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="400" height="250" fill="url(#'+g+')"/>'}
+  if(k==="Eco-tourism"){
+    grad("#9fd8c0","#f4f7dc");o+='<circle cx="'+(260+r()*80)+'" cy="60" r="28" fill="#fff6c8"/><path d="M0 150Q80 100 160 140T320 120T400 140V250H0Z" fill="#7fbf9f"/><path d="M0 180Q100 130 200 175T400 165V250H0Z" fill="#3f8f6a"/><path d="M130 250Q170 215 220 235T330 250Z" fill="#8fd3e8"/>';
+    for(i=0;i<16;i++){x=i*26+r()*10;h=40+r()*45;o+='<path d="M'+x+' 250l16-'+h+' 16 '+h+'z" fill="'+(i%2?"#1f5e45":"#2a7556")+'"/>'}
+  }else if(k==="Wellness retreat"){
+    grad("#ffd9b0","#c58bb8");o+='<circle cx="200" cy="120" r="62" fill="#fff3d6" opacity=".95"/><path d="M0 150L70 95 130 140 200 85 270 140 340 100 400 150V250H0Z" fill="#8a5a8f"/><rect y="170" width="400" height="80" fill="#5b6aa8"/>';
+    for(i=0;i<7;i++)o+='<rect x="'+(60+r()*220)+'" y="'+(180+i*10)+'" width="'+(40+r()*70)+'" height="2" fill="#fff" opacity=".35"/>';
+    o+='<path d="M170 215q30-26 60 0q-30 12-60 0z" fill="#f9b5d0"/><path d="M185 215q15-30 30 0z" fill="#fde2ec"/>';
+  }else if(k==="Food tour"){
+    grad("#ffb347","#e8591c");o+='<circle cx="200" cy="140" r="92" fill="#fff4e0"/><circle cx="200" cy="140" r="68" fill="#f2c14e"/><circle cx="200" cy="140" r="46" fill="#c2410c"/>';
+    for(i=0;i<22;i++)o+='<circle cx="'+(200+Math.cos(i)*(20+r()*40))+'" cy="'+(140+Math.sin(i)*(20+r()*40))+'" r="'+(3+r()*4)+'" fill="'+["#4d7c0f","#fde68a","#fff","#7f1d1d"][i%4]+'"/>';
+    o+='<path d="M170 60q-12-20 0-36M200 55q-12-20 0-36M230 60q-12-20 0-36" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>';
+  }else if(k==="Dark-sky tour"){
+    grad("#060b24","#343b82");for(i=0;i<70;i++)o+='<circle cx="'+r()*400+'" cy="'+r()*170+'" r="'+(0.6+r()*1.4)+'" fill="#fff" opacity="'+(0.4+r()*0.6)+'"/>';
+    o+='<circle cx="'+(60+r()*60)+'" cy="55" r="18" fill="#f5f1d8"/><path d="M0 190L90 140 170 185 260 120 340 175 400 150V250H0Z" fill="#0b1030"/><path d="M250 250l35-62 35 62z" fill="#f2a65a"/><path d="M285 188l-14 40h28z" fill="#7c3a0a"/><ellipse cx="285" cy="236" rx="50" ry="8" fill="#f2a65a" opacity=".25"/>';
+  }else{
+    grad("#0b1b3a","#e8a93c");o+='<circle cx="320" cy="170" r="40" fill="#ffe3a0" opacity=".9"/><path d="M0 235Q100 200 200 225T400 215V260H0Z" fill="#1a0f2e"/><g fill="#140c26"><rect x="120" y="190" width="160" height="70"/><path d="M165 190a35 40 0 0 1 70 0z"/><rect x="199" y="140" width="2" height="14"/><rect x="100" y="168" width="24" height="92"/><path d="M100 168a12 16 0 0 1 24 0z"/><rect x="276" y="168" width="24" height="92"/><path d="M276 168a12 16 0 0 1 24 0z"/><path d="M135 190a10 12 0 0 1 20 0z"/><path d="M245 190a10 12 0 0 1 20 0z"/></g><g fill="#f5c451"><rect x="148" y="215" width="8" height="18" rx="4"/><rect x="172" y="215" width="8" height="18" rx="4"/><rect x="220" y="215" width="8" height="18" rx="4"/><rect x="244" y="215" width="8" height="18" rx="4"/><rect x="196" y="205" width="8" height="28" rx="4"/></g>';
+    for(i=0;i<40;i++)o+='<circle cx="'+r()*400+'" cy="'+r()*80+'" r="1.2" fill="#fff" opacity=".6"/>';
+  }
+  return o+'</svg>';
+}
+function art(p,i){var ph=PHOTOS[p.id];return ph&&ph[i]?'<img src="'+esc(ph[i])+'" alt="'+esc(p.n)+'" loading="lazy">':scene(p.t,p.id*10+i)}
+function pk(id){return pkgs.filter(function(p){return p.id==id})[0]}
+function vd(id){return vendors.filter(function(v){return v.id==id})[0]}
+function revs(p){return POOL.slice(0,0).concat([0,1,2].map(function(k){return POOL[(p.id+k)%6]}),S.reviews[p.id]||[])}
+function cnt(p){return p.rv+(S.reviews[p.id]||[]).length}
+function avg(p){var e=S.reviews[p.id]||[],s=p.r*p.rv;e.forEach(function(x){s+=x.r});return (s/cnt(p)).toFixed(1)}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2200)}
+function pcard(p){var v=vd(p.v);
+  return '<article class="card"><a class="art" href="#package-'+p.id+'" aria-label="'+esc(p.n)+'">'+art(p,0)+(p.s==="off"?'<span class="badge">Off-season 10% off</span>':'')+'</a>'+
+  '<button class="heart" data-a="wish" data-v="'+p.id+'" aria-label="Save '+esc(p.n)+'">'+(S.wish[p.id]?'♥':'♡')+'</button>'+
+  '<div class="cb"><div class="muted sm">📍 '+esc(p.loc)+' · '+p.days+' day'+(p.days>1?'s':'')+'</div><h3><a href="#package-'+p.id+'">'+esc(p.n)+'</a></h3><div class="muted sm">by '+esc(v.n)+'</div>'+
+  '<div>★ <b>'+avg(p)+'</b> <span class="muted sm">('+cnt(p)+' reviews)</span></div><div class="row" style="margin-top:auto;padding-top:8px"><div class="price">'+inr(p.p)+' <small>/ person</small></div><a class="btn sm" href="#package-'+p.id+'">View</a></div></div></article>';
+}
+function vcard(v){var n=pkgs.filter(function(p){return p.v===v.id}).length;
+  return '<a class="box vcard" href="#vendor-'+v.id+'"><div class="ini">'+v.ini+'</div><div><b>'+esc(v.n)+'</b><div class="muted sm">📍 '+esc(v.loc)+'</div><div class="sm">★ '+v.r+' · '+n+' trip'+(n>1?'s':'')+' · '+v.yr+' yrs · <span class="tag">Verified</span></div></div></a>';
+}
+function filtered(){var f=S.f,q=f.q.toLowerCase();
+  var l=pkgs.filter(function(p){return p.p<=f.max&&(!f.types.length||f.types.indexOf(p.t)>-1)&&(!f.days||(f.days===3?p.days>=3:p.days===f.days))&&+avg(p)>=f.minr&&(!f.off||p.s==="off")&&(!q||(p.n+" "+p.t+" "+p.loc+" "+vd(p.v).n).toLowerCase().indexOf(q)>-1)});
+  l.sort(function(a,b){return f.sort==="low"?a.p-b.p:f.sort==="high"?b.p-a.p:avg(b)-avg(a)});return l;
+}
+function results(){var l=filtered();return '<p class="muted" style="margin:0 0 14px">'+l.length+' trip'+(l.length!==1?'s':'')+' found</p>'+(l.length?'<div class="grid">'+l.map(pcard).join("")+'</div>':'<div class="box">No trips match these filters. Try widening the price or rating.</div>')}
+function renderRes(){var e=$("res");if(e)e.innerHTML=results()}
+function total(p){var s=p.p*S.bk.count,d=S.b.applied?s*S.b.rate:0;return{s:s,d:d,t:s-d}}
+
+var V={
+ home:function(){
+  var feat=pkgs.slice().sort(function(a,b){return avg(b)-avg(a)}).slice(0,6).map(pcard).join("");
+  return '<div class="hero"><div id="heroArt" aria-hidden="true">'+scene("hero",5)+'</div><div class="wrap in"><div class="eyebrow">✦ Royal journeys across South India ✦</div><h1>Discover offbeat trips. Travel like royalty.</h1><p>Eco treks, wellness retreats, food trails and star-gazing camps from verified local vendors. No agent fee, free cancellation and SOS on every trip.</p></div></div>'+
+  '<div class="wrap"><form class="search" id="sform"><div><label for="sT">Trip type</label><select id="sT"><option value="">All trip types</option>'+types.map(function(t){return '<option>'+t+'</option>'}).join("")+'</select></div><div><label for="sD">Travel date</label><input type="date" id="sD" value="'+esc(S.bk.date)+'"></div><div><label for="sC">Travellers</label><input type="number" id="sC" min="1" max="20" value="'+S.bk.count+'"></div><button class="btn warm" type="submit">Search trips</button></form>'+
+  '<div class="cats">'+types.map(function(t){return '<a class="cat" href="#trips" data-a="cat" data-v="'+t+'"><span>'+icons[t]+'</span>'+t+'</a>'}).join("")+'</div></div>'+
+  '<section><div class="wrap"><div class="sh"><h2>Top rated trips</h2><a class="btn alt sm" href="#trips">See all trips</a></div><div class="grid">'+feat+'</div></div></section>'+
+  '<section><div class="wrap"><div class="deal"><span class="tag" style="width:max-content">Off-Season Pass</span><h2 style="font-size:clamp(1.5rem,3.4vw,2.3rem)">Travel when it is quiet. Pay 10% less.</h2><p style="margin:0;max-width:34em">Cheaper rates, fewer crowds and steady income for local vendors in slow months.</p><span class="code">OFFSEASON10</span></div></div></section>'+
+  '<section class="alt-bg"><div class="wrap"><div class="sh"><h2>Our verified vendors</h2><a class="btn alt sm" href="#vendors">All vendors</a></div><div class="feat">'+vendors.map(vcard).join("")+'</div></div></section>'+
+  '<section><div class="wrap"><div class="stats"><div><b>12+</b>Curated trips</div><div><b>6</b>Verified vendors</div><div><b>4.6★</b>Average rating</div><div><b>₹0</b>Agent fee</div></div></div></section>'+
+  '<section class="alt-bg"><div class="wrap"><div class="sh"><h2>Why travellers choose TravelNest</h2></div><div class="feat"><div class="box"><div class="ic">🤝</div><h3>Direct from vendors</h3><p class="muted" style="margin:0">No agent commissions in your price.</p></div><div class="box"><div class="ic">↩️</div><h3>Free cancellation</h3><p class="muted" style="margin:0">Full refund up to 48 hours before travel.</p></div><div class="box"><div class="ic">🛡️</div><h3>Safe journeys</h3><p class="muted" style="margin:0">ID-checked guides, live tracking and one-tap SOS.</p></div><div class="box"><div class="ic">👑</div><h3>Royal Rewards</h3><p class="muted" style="margin:0">Earn points and return-trip discounts.</p></div></div></div></section>'+
+  '<section><div class="wrap"><div class="rewards"><span class="tag" style="background:#c9a227;color:#1a1200">Royal Rewards</span><h2 style="margin:10px 0;color:#f4d675;font-size:clamp(1.5rem,3.4vw,2.2rem)">Come back. Be treated like royalty.</h2><p style="margin:0;color:#cfc8dc">Earn 1 point per ₹10. Return trips get 5% off with <b style="color:#f4d675">WELCOMEBACK</b>.</p><div class="row" style="justify-content:flex-start;gap:34px;margin-top:16px;flex-wrap:wrap"><div><div style="color:#cfc8dc">Your points</div><div class="pts">'+S.pts.toLocaleString("en-IN")+'</div></div><div><div style="color:#cfc8dc">Tier</div><div class="pts" style="font-size:1.6rem">'+(S.pts>=1500?"Royal":S.pts>=500?"Gold":"Silver")+'</div></div></div></div></div></section>';
+ },
+ trips:function(){var f=S.f;
+  return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › Trips</div><div class="sh"><h2>Find your trip</h2></div><div class="filt"><aside class="fbox" aria-label="Filters">'+
+  '<div><label for="fq">Search</label><input type="text" id="fq" value="'+esc(f.q)+'" placeholder="Place, trip or vendor"></div>'+
+  '<div><label>Trip type</label><div class="chips">'+types.map(function(t){return '<button class="chip'+(f.types.indexOf(t)>-1?' on':'')+'" data-a="ftype" data-v="'+t+'">'+t+'</button>'}).join("")+'</div></div>'+
+  '<div><label for="fm">Max price: <b id="fml">'+inr(f.max)+'</b></label><input type="range" id="fm" min="1000" max="8000" step="200" value="'+f.max+'"></div>'+
+  '<div><label for="fd">Duration</label><select id="fd">'+[[0,"Any"],[1,"1 day"],[2,"2 days"],[3,"3+ days"]].map(function(o){return '<option value="'+o[0]+'"'+(f.days===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+  '<div><label for="fr">Minimum rating</label><select id="fr">'+[[0,"Any"],[4.5,"4.5 and up"],[4.7,"4.7 and up"]].map(function(o){return '<option value="'+o[0]+'"'+(f.minr===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+  '<label style="text-transform:none;font-size:.95rem;color:var(--ink)"><input type="checkbox" id="fo"'+(f.off?' checked':'')+'> Off-season deals only</label>'+
+  '<div><label for="fs">Sort by</label><select id="fs"><option value="pop"'+(f.sort==="pop"?' selected':'')+'>Top rated</option><option value="low"'+(f.sort==="low"?' selected':'')+'>Price: low to high</option><option value="high"'+(f.sort==="high"?' selected':'')+'>Price: high to low</option></select></div>'+
+  '<button class="btn alt" data-a="reset">Reset filters</button></aside><div id="res">'+results()+'</div></div></div>';
+ },
+ package:function(p){
+  var v=vd(p.v),ph=PHOTOS[p.id]||[],imgs=[0,1,2,3],tabs=["Overview","Itinerary","Inclusions","Reviews","Packing list"],t=S.tab,body="",tt=total(p);
+  if(t==="Overview")body='<p>'+DESC[p.t]+'</p><h3 style="margin:16px 0 8px;font-size:1.05rem">Highlights</h3><ul class="tick"><li>Small groups led by '+esc(v.n)+'</li><li>Free cancellation up to 48 hours before travel</li><li>Live location sharing and SOS during the trip</li>'+(p.s==="off"?'<li>Off-season deal: 10% off with OFFSEASON10</li>':'')+'</ul><h3 style="margin:18px 0 8px;font-size:1.05rem">Your vendor</h3>'+vcard(v);
+  else if(t==="Itinerary")body=Array.apply(null,Array(p.days)).map(function(_,i){return '<div class="day"><b>Day '+(i+1)+'</b><div class="muted">'+ITS[p.t][i%4]+'</div></div>'}).join("");
+  else if(t==="Inclusions")body='<div class="two"><div><h3 style="font-size:1rem;margin-bottom:8px">Included</h3><ul class="tick">'+INC.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div><div><h3 style="font-size:1rem;margin-bottom:8px">Not included</h3><ul class="tick cross">'+EXC.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div></div>';
+  else if(t==="Reviews")body='<div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:12px"><span class="pts" style="font-size:2rem">'+avg(p)+'</span><span class="muted">★ from '+cnt(p)+' reviews (sample)</span></div>'+revs(p).map(function(r){return '<div class="box" style="margin-bottom:10px"><div class="row"><b>'+esc(r.n)+'</b><span>'+"★".repeat(r.r)+'</span></div><div class="muted sm">'+esc(r.c||"Traveller")+'</div><p style="margin:6px 0 0">'+esc(r.t)+'</p></div>'}).join("")+
+   '<div class="box"><h3 style="font-size:1rem;margin-bottom:10px">Write a review</h3><div class="two"><div class="fld"><label for="rn">Your name</label><input type="text" id="rn"></div><div class="fld"><label for="rr">Rating</label><select id="rr"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div><div class="fld"><label for="rt">Your review</label><textarea id="rt"></textarea></div><div class="err" id="rerr"></div><button class="btn" data-a="review">Post review</button></div>';
+  else{var d=S.pack[p.id]||{},n=PACK[p.t].filter(function(_,i){return d[i]}).length;
+   body='<p class="muted">Tick items as you pack. Your progress stays while you browse.</p><div class="bar2"><i style="width:'+Math.round(n/PACK[p.t].length*100)+'%"></i></div><p class="sm muted">'+n+' of '+PACK[p.t].length+' packed</p><div style="display:grid;gap:8px">'+PACK[p.t].map(function(x,i){return '<label style="text-transform:none;font-size:1rem;color:var(--ink);letter-spacing:0"><input type="checkbox" data-pk="'+i+'"'+(d[i]?' checked':'')+'> '+esc(x)+'</label>'}).join("")+'</div>';}
+  return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › <a href="#trips">Trips</a> › '+esc(p.n)+'</div><div class="pkgrid"><div>'+
+   '<div class="row" style="align-items:start;margin-bottom:12px"><div><div class="muted sm">📍 '+esc(p.loc)+' · '+p.days+' day'+(p.days>1?'s':'')+' · '+esc(p.t)+'</div><h1 style="font-size:clamp(1.6rem,3.6vw,2.4rem);margin-top:4px">'+esc(p.n)+'</h1><div style="margin-top:6px">★ <b>'+avg(p)+'</b> <span class="muted sm">('+cnt(p)+' reviews)</span> <span class="tag">Verified vendor</span> '+(p.s==="off"?'<span class="tag">Off-season</span>':'')+'</div></div></div>'+
+   '<div class="gal">'+art(p,S.gi)+'</div><div class="thumbs">'+imgs.map(function(i){return '<button class="th'+(S.gi===i?' on':'')+'" data-a="gal" data-v="'+i+'" aria-label="Photo '+(i+1)+'">'+art(p,i)+'</button>'}).join("")+
+   '<label class="addph">📷 Add your photos<input type="file" accept="image/*" multiple data-pid="'+p.id+'"></label></div>'+
+   '<div class="tabs" role="tablist">'+tabs.map(function(x){return '<button role="tab" class="'+(t===x?'on':'')+'" data-a="tab" data-v="'+x+'">'+x+'</button>'}).join("")+'</div><div>'+body+'</div></div>'+
+   '<aside class="book"><div class="price" style="font-size:1.7rem">'+inr(p.p)+' <small>/ person</small></div><div class="muted sm" style="margin-bottom:12px">Direct from '+esc(v.n)+'. No agent fee.</div>'+
+   '<div class="fld"><label for="pd">Travel date</label><input type="date" id="pd" value="'+esc(S.bk.date)+'" min="'+new Date().toISOString().slice(0,10)+'"></div><label>Travellers</label><div class="stepper" style="margin-bottom:12px"><button data-a="minus" aria-label="Fewer">−</button><b>'+S.bk.count+'</b><button data-a="plus" aria-label="More">+</button></div>'+
+   '<div class="sum" style="margin-bottom:12px"><div><span>'+inr(p.p)+' × '+S.bk.count+'</span><span>'+inr(tt.s)+'</span></div><div class="t"><span>Total</span><span>'+inr(tt.s)+'</span></div></div>'+
+   '<a class="btn block" href="#book-'+p.id+'">Reserve now</a><div class="two" style="margin-top:10px"><button class="btn alt sm" data-a="wish" data-v="'+p.id+'">'+(S.wish[p.id]?'♥ Saved':'♡ Save')+'</button><button class="btn alt sm" data-a="share">Share</button></div>'+
+   '<ul class="tick sm" style="margin-top:14px"><li>Free cancellation 48 hours before</li><li>Pay later options coming soon</li><li>SOS and live tracking included</li></ul></aside></div>'+
+   '<section style="padding-top:10px"><div class="sh"><h2>You may also like</h2></div><div class="grid">'+pkgs.filter(function(x){return x.id!==p.id&&(x.t===p.t||x.v===p.v)}).slice(0,3).map(pcard).join("")+'</div></section></div>';
+ },
+ book:function(p){
+  var b=S.b,t=total(p);
+  if(S.done&&S.done.pid===p.id){var d=S.done;
+    return '<div class="wrap" style="max-width:640px;padding-top:40px;padding-bottom:40px"><div class="box"><span class="tag">Booking confirmed</span><h2 style="margin:10px 0 4px">'+esc(d.n)+'</h2><p class="muted">Booking ID <b>'+d.id+'</b></p><p>'+d.c+' traveller'+(d.c>1?'s':'')+' on '+esc(d.d)+'.<br>Paid '+inr(d.t)+' by '+esc(d.m)+' to '+esc(vd(p.v).n)+'.</p><p><span class="tag">+'+d.pts+' Royal Points earned</span></p><p class="muted sm">A confirmation would be sent to '+esc(d.email)+'. Free cancellation with full refund until 48 hours before travel.</p><div class="two"><a class="btn" href="#mytrips">View my trips</a><a class="btn alt" href="#safety">Set up safety</a></div></div></div>';}
+  return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › <a href="#package-'+p.id+'">'+esc(p.n)+'</a> › Checkout</div><div class="pkgrid"><div class="box"><h2 style="font-size:1.4rem;margin-bottom:14px">Traveller details</h2>'+
+   '<div class="two"><div class="fld"><label for="bn">Full name</label><input type="text" id="bn" value="'+esc(b.name)+'" autocomplete="name"></div><div class="fld"><label for="bp">Phone</label><input type="tel" id="bp" value="'+esc(b.phone)+'" autocomplete="tel"></div></div>'+
+   '<div class="fld"><label for="be">Email</label><input type="email" id="be" value="'+esc(b.email)+'" autocomplete="email"></div>'+
+   '<div class="two"><div class="fld"><label for="bd">Travel date</label><input type="date" id="bd" value="'+esc(S.bk.date)+'" min="'+new Date().toISOString().slice(0,10)+'"></div><div class="fld"><label>Travellers</label><div class="stepper"><button data-a="minus" aria-label="Fewer">−</button><b>'+S.bk.count+'</b><button data-a="plus" aria-label="More">+</button></div></div></div>'+
+   '<div class="fld"><label for="bz">Special requests (optional)</label><textarea id="bz">'+esc(b.notes)+'</textarea></div>'+
+   '<label>Payment method</label><div class="chips" style="margin-bottom:14px">'+["UPI","Card","Net banking"].map(function(x){return '<button class="chip'+(b.pay===x?' on':'')+'" data-a="pm" data-v="'+x+'">'+x+'</button>'}).join("")+'</div>'+
+   '<label for="bc">Promo code</label><div class="row" style="margin-bottom:6px"><input type="text" id="bc" value="'+esc(b.promo)+'" placeholder="OFFSEASON10 or WELCOMEBACK"><button class="btn alt sm" data-a="apply" data-v="'+p.id+'">Apply</button></div>'+(b.msg?'<div class="'+(b.applied?'ok':'err')+'">'+esc(b.msg)+'</div>':'')+
+   '<label style="text-transform:none;font-size:.92rem;color:var(--ink);letter-spacing:0;margin-top:12px"><input type="checkbox" id="bt"'+(b.terms?' checked':'')+'> I agree to the terms and the 48-hour free cancellation policy.</label>'+
+   (b.err?'<div class="err" role="alert">'+esc(b.err)+'</div>':'')+'<button class="btn block" style="margin-top:12px" data-a="pay" data-v="'+p.id+'">Pay '+inr(t.t)+'</button><p class="muted sm" style="text-align:center">Demo only. No real payment is taken.</p></div>'+
+   '<aside class="book"><div class="gal" style="margin-bottom:12px">'+art(p,0)+'</div><h3 style="font-size:1.05rem">'+esc(p.n)+'</h3><div class="muted sm" style="margin-bottom:10px">by '+esc(vd(p.v).n)+' · '+p.days+' day'+(p.days>1?'s':'')+'</div><div class="sum"><div><span>'+inr(p.p)+' × '+S.bk.count+'</span><span>'+inr(t.s)+'</span></div><div><span>Discount</span><span>−'+inr(t.d)+'</span></div><div><span>Agent fee</span><span>₹0</span></div><div class="t"><span>Total</span><span>'+inr(t.t)+'</span></div></div></aside></div></div>';
+ },
+ vendors:function(){return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › Vendors</div><div class="sh"><h2>Verified vendors</h2><span class="muted sm">Sample vendor profiles</span></div><div class="feat">'+vendors.map(vcard).join("")+'</div><div class="box" style="margin:30px 0"><h3>Run a tour business?</h3><p class="muted">List your packages, reach travellers directly and fill your off-season dates. Vendor sign-up is coming soon.</p></div></div>'},
+ vendor:function(v){var l=pkgs.filter(function(p){return p.v===v.id});
+  return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › <a href="#vendors">Vendors</a> › '+esc(v.n)+'</div><div class="box row" style="gap:20px;flex-wrap:wrap;margin-bottom:24px"><div class="vcard"><div class="ini" style="width:76px;height:76px;font-size:1.5rem">'+v.ini+'</div><div><h1 style="font-size:1.7rem">'+esc(v.n)+'</h1><div class="muted">📍 '+esc(v.loc)+'</div><div>★ '+v.r+' · '+v.yr+' years · <span class="tag">Verified</span></div></div></div><p class="muted" style="max-width:34em;margin:0">'+esc(v.bio)+'</p></div><div class="sh"><h2>Trips by '+esc(v.n)+'</h2></div><div class="grid" style="margin-bottom:30px">'+l.map(pcard).join("")+'</div></div>';
+ },
+ mytrips:function(){return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › My trips</div><div class="sh"><h2>My trips</h2><span class="muted">Royal Points: <b>'+S.pts+'</b></span></div>'+(S.bookings.length?S.bookings.map(function(b){var c=b.s!=="Confirmed";
+   return '<div class="box" style="margin-bottom:14px"><div class="row" style="flex-wrap:wrap"><div><h3 style="font-size:1.05rem"><a href="#package-'+b.pid+'" style="text-decoration:none">'+esc(b.n)+'</a></h3><div class="muted sm">'+b.id+' · '+esc(b.d)+' · '+b.c+' traveller'+(b.c>1?'s':'')+' · '+inr(b.t)+' · '+esc(b.m)+'</div></div><span class="tag" style="'+(c?'background:#fdecea;color:#9b1c12':'')+'">'+esc(b.s)+'</span></div>'+(c?'':'<div class="row" style="justify-content:flex-start;margin-top:12px"><a class="btn sm" href="#safety">Track trip</a><button class="btn sm del" data-a="cancel" data-v="'+b.id+'">Cancel and refund</button></div>')+'</div>'}).join(""):'<div class="box"><p style="margin:0">No bookings yet. <a href="#trips"><b>Find a trip</b></a> to get started.</p></div>')+'</div>'},
+ saved:function(){var l=pkgs.filter(function(p){return S.wish[p.id]});return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › Saved trips</div><div class="sh"><h2>Saved trips</h2></div>'+(l.length?'<div class="grid">'+l.map(pcard).join("")+'</div>':'<div class="box">Tap the heart on any trip to save it here.</div>')+'</div>'},
+ safety:function(){return '<div class="wrap"><div class="crumbs"><a href="#home">Home</a> › Safety centre</div><div class="sh"><h2>SafeTrip Guard</h2></div><div class="pkgrid"><div><div class="box" style="margin-bottom:16px"><h3 style="font-size:1.05rem">Every trip includes</h3><ul class="tick" style="margin-top:10px"><li>ID-checked guides and drivers</li><li>Live location sharing with your family</li><li>One-tap SOS to contacts and the vendor</li><li>24/7 support line (planned)</li></ul></div><div class="box"><h3 style="font-size:1.05rem;margin-bottom:10px">Emergency contacts</h3>'+S.contacts.map(function(c,i){return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>'+esc(c.n)+' · '+esc(c.p)+'</span><button class="btn sm del" data-a="rmc" data-v="'+i+'" aria-label="Remove contact">Remove</button></div>'}).join("")+'<div class="two" style="margin:12px 0 8px"><input type="text" id="cn" placeholder="Name" aria-label="Contact name"><input type="tel" id="cp" placeholder="Phone" aria-label="Contact phone"></div><button class="btn alt" data-a="addc">Add contact</button></div></div>'+
+  '<div class="sosbox"><div style="color:#aab4d0">Demo: press in an emergency</div><button class="sos" data-a="sos" aria-label="Send SOS">SOS</button>'+(S.log.length?'<div class="sent"><b>SOS sent</b> at '+esc(S.log[0])+'. Live location shared with '+S.contacts.length+' contact'+(S.contacts.length>1?'s':'')+' and the vendor.</div>':'<div style="color:#aab4d0">No alert sent.</div>')+'</div></div></div>'}
+};
+function route(keep){
+  var h=location.hash.slice(1)||"home",m=h.match(/^(package|book|vendor)-(\d+)$/),pg=m?m[1]:h,id=m?+m[2]:0,o=null,y=window.scrollY;
+  if(pg==="package"||pg==="book")o=pk(id);if(pg==="vendor")o=vd(id);
+  if(!V[pg]||((pg==="package"||pg==="book"||pg==="vendor")&&!o)){pg="home";o=null}
+  if(pg!=="book")S.done=null;
+  if(pg==="package"&&S.tabFor!==id){S.tab="Overview";S.gi=0;S.tabFor=id}
+  $("app").innerHTML=V[pg](o);
+  var nm={home:"Home",trips:"Trips",package:"Trips",book:"Trips",vendors:"Vendors",vendor:"Vendors",safety:"Safety"};
+  var nv=[["home","Home"],["trips","Trips"],["vendors","Vendors"],["safety","Safety"],["mytrips","My trips"+(S.bookings.length?'<span class="cnt">'+S.bookings.length+'</span>':'')],["saved","Saved"+(Object.keys(S.wish).filter(function(k){return S.wish[k]}).length?'<span class="cnt">'+Object.keys(S.wish).filter(function(k){return S.wish[k]}).length+'</span>':'')]];
+  $("nav").innerHTML=nv.map(function(n){return '<a href="#'+n[0]+'" class="'+((nm[pg]||pg)===(nm[n[0]]||n[0])?'on':'')+'">'+n[1]+'</a>'}).join("");
+  document.title=(o&&o.n?o.n+" | ":"")+"TravelNest";
+  var hs=$("sform");if(hs)hs.onsubmit=function(e){e.preventDefault();S.f.types=$("sT").value?[$("sT").value]:[];S.bk.date=$("sD").value;S.bk.count=Math.max(1,Math.min(20,+$("sC").value||2));location.hash="trips"};
+  window.scrollTo(0,keep?y:0);
+}
+function rr(){route(true)}
+var A={
+ wish:function(v){S.wish[v]=!S.wish[v];rr()},
+ cat:function(v){S.f.types=[v]},
+ ftype:function(v){var i=S.f.types.indexOf(v);i>-1?S.f.types.splice(i,1):S.f.types.push(v);rr()},
+ reset:function(){S.f={q:"",types:[],max:8000,days:0,minr:0,off:false,sort:"pop"};rr()},
+ tab:function(v){S.tab=v;rr()},gal:function(v){S.gi=+v;rr()},
+ minus:function(){if(S.bk.count>1){S.bk.count--;rr()}},plus:function(){if(S.bk.count<20){S.bk.count++;rr()}},
+ share:function(){var u=location.href;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast("Link copied")},function(){toast("Copy the link from your address bar")})},
+ review:function(){var p=pk(S.tabFor),n=$("rn").value.trim(),t=$("rt").value.trim();if(!n||t.length<5){$("rerr").textContent="Please add your name and a short review.";return}
+  (S.reviews[p.id]=S.reviews[p.id]||[]).push({n:n,c:"Verified traveller",r:+$("rr").value,t:t});toast("Thanks for your review");rr()},
+ pm:function(v){S.b.pay=v;rr()},
+ apply:function(v){var p=pk(v),c=S.b.promo.trim().toUpperCase(),b=S.b;
+  if(c==="OFFSEASON10"&&p.s==="off"){b.applied=true;b.rate=0.1;b.msg="Code applied: 10% off."}
+  else if(c==="WELCOMEBACK"){b.applied=true;b.rate=0.05;b.msg="Welcome back! 5% off your return trip."}
+  else{b.applied=false;b.msg=c==="OFFSEASON10"?"This code works only on off-season trips.":"Invalid promo code."}rr()},
+ pay:function(v){var p=pk(v),b=S.b,e="";
+  if(b.name.trim().length<2)e="Please enter your full name.";else if(!/^\S+@\S+\.\S+$/.test(b.email))e="Please enter a valid email.";else if(b.phone.replace(/\D/g,"").length<10)e="Please enter a 10-digit phone number.";
+  else if(!S.bk.date)e="Please choose a travel date.";else if(!b.terms)e="Please accept the terms to continue.";
+  b.err=e;if(e){rr();return}
+  var t=total(p).t,pp=Math.round(t/10);S.pts+=pp;
+  S.done={pid:p.id,id:"TN"+Math.floor(10000+Math.random()*89999),n:p.n,c:S.bk.count,d:S.bk.date,t:t,m:b.pay,pts:pp,email:b.email,s:"Confirmed"};
+  S.bookings.unshift(S.done);b.promo="";b.applied=false;b.msg="";b.terms=false;rr();window.scrollTo(0,0)},
+ cancel:function(v){S.bookings.forEach(function(b){if(b.id===v){b.s="Cancelled, refunded";S.pts=Math.max(0,S.pts-b.pts)}});if(S.done&&S.done.id===v)S.done=null;toast("Cancelled. Full refund initiated.");rr()},
+ sos:function(){S.log.unshift(new Date().toLocaleTimeString());rr()},
+ addc:function(){var n=$("cn").value.trim(),p=$("cp").value.trim();if(n&&p){S.contacts.push({n:n,p:p});rr()}},
+ rmc:function(v){S.contacts.splice(+v,1);rr()},
+ bot:function(){var b=$("bot");b.classList.toggle("on");if(b.classList.contains("on")){if(!S.chat.length)say("b","Namaste! I'm the TravelNest assistant. I can suggest trips by budget or interest, and answer questions about refunds, safety, offers and vendors.");qr();$("bi").focus()}}
+};
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(t&&A[t.dataset.a]){if(t.tagName==="A"&&t.dataset.a==="bot")e.preventDefault();A[t.dataset.a](t.dataset.v)}});
+document.addEventListener("input",function(e){var t=e.target,i=t.id,f=S.f;
+  if(i==="fq"){f.q=t.value;renderRes()}else if(i==="fm"){f.max=+t.value;$("fml").textContent=inr(f.max);renderRes()}
+  else if(i==="pd"||i==="bd")S.bk.date=t.value;else if(i==="bn")S.b.name=t.value;else if(i==="be")S.b.email=t.value;else if(i==="bp")S.b.phone=t.value;else if(i==="bz")S.b.notes=t.value;else if(i==="bc")S.b.promo=t.value});
+document.addEventListener("change",function(e){var t=e.target,i=t.id,f=S.f;
+  if(i==="fd"){f.days=+t.value;renderRes()}else if(i==="fr"){f.minr=+t.value;renderRes()}else if(i==="fs"){f.sort=t.value;renderRes()}else if(i==="fo"){f.off=t.checked;renderRes()}else if(i==="bt")S.b.terms=t.checked;
+  else if(t.dataset&&t.dataset.pk!==undefined){var p=S.tabFor;S.pack[p]=S.pack[p]||{};S.pack[p][t.dataset.pk]=t.checked;rr()}
+  else if(t.dataset&&t.dataset.pid&&t.files){var id=t.dataset.pid,k=0;PHOTOS[id]=PHOTOS[id]||[];Array.prototype.slice.call(t.files,0,4).forEach(function(fl,j){var rd=new FileReader();rd.onload=function(){PHOTOS[id][j]=rd.result;if(++k===Math.min(t.files.length,4))rr()};rd.readAsDataURL(fl)})}});
+window.addEventListener("hashchange",function(){route()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("bot").classList.remove("on")});
+$("theme").onclick=function(){var r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+
+// Assistant (rule-based, works offline)
+function say(w,h){S.chat.push({w:w,h:h});var m=$("msgs");m.insertAdjacentHTML("beforeend",'<div class="m '+w+'">'+h+'</div>');m.scrollTop=m.scrollHeight}
+function qr(){var q=["Best trips under ₹3000","Off-season deals","Cancellation policy","Is it safe?","Show vendors"];$("qr").innerHTML=q.map(function(x){return '<button data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join("")}
+function L(a){return a.slice(0,3).map(function(p){return '<a href="#package-'+p.id+'"><b>'+esc(p.n)+'</b></a> · '+inr(p.p)+' · ★ '+avg(p)}).join("<br>")}
+function bot(q){var t=q.toLowerCase(),m=t.match(/(\d[\d,]{2,})/),b=m?+m[1].replace(/,/g,""):0,l=pkgs.slice(),
+  ty=/eco|jungle|forest|trek|wild|safari/.test(t)?"Eco-tourism":/wellness|yoga|spa|relax|detox|ayurveda/.test(t)?"Wellness retreat":/food|eat|street|seafood/.test(t)?"Food tour":/star|dark|sky|camp|milky/.test(t)?"Dark-sky tour":"";
+  if(/^(hi|hello|hey|namaste)/.test(t))return "Hello! Tell me your budget or what you enjoy (nature, wellness, food, stars) and I'll suggest trips.";
+  if(/cancel|refund/.test(t))return "Every trip has free cancellation up to 48 hours before travel, with a full refund. You can cancel from <a href=\"#mytrips\">My trips</a>.";
+  if(/safe|sos|emergency|track/.test(t))return "Trips include ID-checked guides, live location sharing and a one-tap SOS to your contacts and the vendor. See the <a href=\"#safety\">Safety centre</a>.";
+  if(/promo|code|discount|offer|deal|season/.test(t))return "Use <b>OFFSEASON10</b> for 10% off trips marked Off-season, or <b>WELCOMEBACK</b> for 5% off a return trip. Enter it at checkout.<br>"+L(pkgs.filter(function(p){return p.s==="off"}).sort(function(a,b){return a.p-b.p}));
+  if(/point|reward|royal|tier/.test(t))return "You earn 1 Royal Point per ₹10 spent. You have <b>"+S.pts+"</b> points. Gold starts at 500 and Royal at 1500.";
+  if(/vendor|operator|organi[sz]er|who runs/.test(t))return "All our vendors are verified locals: "+vendors.map(function(v){return '<a href="#vendor-'+v.id+'">'+esc(v.n)+'</a>'}).join(", ")+".";
+  if(/pay|upi|card|bank/.test(t))return "You can pay by UPI, card or net banking at checkout, directly to the vendor with no agent fee. (This demo takes no real payments.)";
+  if(b||ty||/best|top|popular|recommend|suggest/.test(t)){
+    if(ty)l=l.filter(function(p){return p.t===ty});if(b)l=l.filter(function(p){return p.p<=b});
+    l.sort(function(a,c){return avg(c)-avg(a)});
+    return l.length?"Here are my top picks"+(b?" under "+inr(b):"")+(ty?" for "+ty.toLowerCase():"")+":<br>"+L(l):"I couldn't find a match. Try a higher budget or a different trip type."}
+  return "I can help with trip ideas by budget or interest, offers, refunds, safety and vendors. Try: <i>wellness trips under 5000</i>."}
+document.addEventListener("click",function(e){var q=e.target.closest("[data-q]");if(q){say("u",esc(q.dataset.q));setTimeout(function(){say("b",bot(q.dataset.q))},350)}});
+$("bf").onsubmit=function(e){e.preventDefault();var v=$("bi").value.trim();if(!v)return;$("bi").value="";say("u",esc(v));setTimeout(function(){say("b",bot(v))},350)};
+$("yr").textContent=new Date().getFullYear();
+route();
+</script>
+</body>
+</html>
